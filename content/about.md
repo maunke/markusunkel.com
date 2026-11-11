@@ -109,5 +109,4 @@ A dictionary of hardware and software tools I am or at least feel productive wit
 | Terminal              | [Ghostty](//ghostty.org)                                                       |
 | Shell                 | Fish                                                                           |
 | Tiling Window Manager | [AeroSpace](//github.com/nikitabobko/AeroSpace)                                |
-| Editor                | [Helix](//helix-editor.com)                                                    |
-| Email client          | [aerc](//aerc-mail.org)                                                        |
+| Code + Org + Email    | [GNU Emacs](//gnu.org/software/emacs)                                          |
