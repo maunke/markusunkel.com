@@ -8,8 +8,8 @@ description: This is where I write down and share my thoughts, projects and expe
 Somewhere between data science, software engineering and physics, I solve problems as a freelancer,
 FOSS maintainer and contributor, by thinking in ansatzes and following Occam’s razor.
 
-I am the founder and maintainer of the open source projects [trykklar](//sr.ht/~maunke/trykklar) and
-[odesign](//odesign.rs), and co-inventor and founder of [ColorFit](//colorfit.ai).
+I am the founder and maintainer of the open source projects [trykklar](https://trykklar.org) and
+[odesign](https://odesign.rs), and co-inventor and founder of [ColorFit](https://colorfit.ai).
 
 ```{random_image alt="Markus Unkel"}
 front-1.webp
@@ -23,15 +23,15 @@ front-5.webp
 
 |          |                                                                                                         |
 | -------- | ------------------------------------------------------------------------------------------------------- |
-| Git      | [sourcehut/~maunke](//git.sr.ht/~maunke)                                                                |
+| Git      | [sourcehut/~maunke](https://git.sr.ht/~maunke)                                                          |
 | Email    | [markus@markusunkel.com](mailto:markus@markusunkel.com) (PGP: [CBD226FEE4B7173B](/media/publickey.txt)) |
 | Mastodon | [@maunke](https://mastodon.social/@maunke)                                                              |
-| Linkedin | [in/markusunkel](//linkedin.com/in/markusunkel)                                                         |
+| Linkedin | [in/markusunkel](https://linkedin.com/in/markusunkel)                                                   |
 
 ## See also
 
 - [My resume](/media/resume-markus-unkel-september-2026.pdf)
-- [Quantum Simulation](//quantum-simulation.de)
+- [Quantum Simulation](https://quantum-simulation.de)
 
 ## Blog
 
