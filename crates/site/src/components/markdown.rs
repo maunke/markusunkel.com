@@ -388,7 +388,8 @@ pub fn Picture(image: Image, block: bool) -> impl IntoView {
     let placeholder = lqip
         .map(|lqip| {
             format!(
-                "background-image:url({lqip});background-size:cover;background-position:center;background-repeat:no-repeat"
+                "background-image:url({lqip});background-size:cover;background-position:center;\
+                 background-repeat:no-repeat"
             )
         })
         .unwrap_or_default();

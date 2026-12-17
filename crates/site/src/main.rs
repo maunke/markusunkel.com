@@ -22,10 +22,10 @@ async fn strip_trailing_slash(
 #[cfg(feature = "ssr")]
 #[tokio::main]
 async fn main() {
-    use axum::http::Response;
+    use axum::Router;
     use axum::http::header::CACHE_CONTROL;
-    use axum::{Router, http::HeaderValue};
-    use leptos::{logging::log, prelude::*};
+    use axum::http::{HeaderValue, Response};
+    use leptos::prelude::*;
     use leptos_axum::{LeptosRoutes, generate_route_list};
     use markusunkel_com::app::*;
     use markusunkel_com::content::Content;
@@ -34,8 +34,8 @@ async fn main() {
     use std::sync::Arc;
     use tower::ServiceBuilder;
     use tower_http::compression::CompressionLayer;
-    use tower_http::services::ServeFile;
-    use tower_http::{services::ServeDir, set_header::SetResponseHeaderLayer};
+    use tower_http::services::{ServeDir, ServeFile};
+    use tower_http::set_header::SetResponseHeaderLayer;
 
     let conf = get_configuration(None).unwrap();
     let addr = conf.leptos_options.site_addr;
@@ -152,9 +152,36 @@ async fn main() {
         .layer(CompressionLayer::new())
         .layer(axum::middleware::from_fn(strip_trailing_slash));
 
-    log!("listening on http://{}", &addr);
-    let listener = tokio::net::TcpListener::bind(&addr).await.unwrap();
-    axum::serve(listener, app.into_make_service())
-        .await
-        .unwrap();
+    serve(app, addr).await.unwrap();
+}
+
+#[cfg(feature = "ssr")]
+pub async fn serve(app: axum::Router, addr: std::net::SocketAddr) -> std::io::Result<()> {
+    use leptos::logging::log;
+    use listenfd::ListenFd;
+    use tokio::net::{TcpListener, UnixListener};
+
+    if let Some(listener) = ListenFd::from_env().take_unix_listener(0)? {
+        listener.set_nonblocking(true)?;
+        let listener = UnixListener::from_std(listener)?;
+        axum::serve(listener, app)
+            .with_graceful_shutdown(shutdown())
+            .await
+    } else {
+        let listener = TcpListener::bind(addr).await?;
+        log!("listening on http://{addr}");
+        axum::serve(listener, app)
+            .with_graceful_shutdown(shutdown())
+            .await
+    }
+}
+
+#[cfg(feature = "ssr")]
+async fn shutdown() {
+    use tokio::signal::unix::{SignalKind, signal};
+    let mut term = signal(SignalKind::terminate()).expect("install SIGTERM handler");
+    tokio::select! {
+        _ = term.recv() => {}
+        _ = tokio::signal::ctrl_c() => {}
+    }
 }
