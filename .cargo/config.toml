@@ -1,3 +1,6 @@
+[alias]
+xtask = "run -p xtask --release"
+
 [target.aarch64-apple-darwin]
 rustflags = [
   "--cfg",
@@ -6,6 +9,6 @@ rustflags = [
 
 [target.wasm32-unknown-unknown]
 rustflags = [
-   "--cfg",
-   "erase_components",
+  "--cfg",
+  "erase_components",
 ]
