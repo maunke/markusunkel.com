@@ -60,14 +60,14 @@ Hierzu sowie zu weiteren Fragen zum Thema Datenschutz k&ouml;nnen Sie sich jeder
 
 ## Hosting
 
-### Hetzner
+### netcup
 
-Anbieter ist die Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen (nachfolgend Hetzner).
+Anbieter ist die netcup GmbH, Emmy-Noether-Stra&szlig;e 10, 76131 Karlsruhe (nachfolgend netcup).
 
-Details entnehmen Sie der Datenschutzerkl&auml;rung von Hetzner:
-[https://www.hetzner.com/de/legal/privacy-policy](https://www.hetzner.com/de/legal/privacy-policy/).
+Details entnehmen Sie der Datenschutzerkl&auml;rung von netcup:
+[https://www.netcup.com/de/kontakt/datenschutzerklaerung](https://www.netcup.com/de/kontakt/datenschutzerklaerung).
 
-Die Verwendung von Hetzner erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Wir haben ein
+Die Verwendung von netcup erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Wir haben ein
 berechtigtes Interesse an einer m&ouml;glichst zuverl&auml;ssigen Darstellung unserer Website.
 Sofern eine entsprechende Einwilligung abgefragt wurde, erfolgt die Verarbeitung
 ausschlie&szlig;lich auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO und &sect; 25 Abs. 1 TDDDG, soweit
