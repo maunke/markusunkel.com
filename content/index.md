@@ -31,7 +31,6 @@ front-5.webp
 ## See also
 
 - [My resume](/media/resume-markus-unkel-september-2026.pdf)
-- [Quantum Simulation](https://quantum-simulation.de)
 
 ## Blog
 
