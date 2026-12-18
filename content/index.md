@@ -9,7 +9,8 @@ Somewhere between data science, software engineering and physics, I solve proble
 FOSS maintainer and contributor, by thinking in ansatzes and following Occam’s razor.
 
 I am the founder and maintainer of the open source projects [trykklar](https://trykklar.org) and
-[odesign](https://odesign.rs), and co-inventor and founder of [ColorFit](https://colorfit.ai).
+[odesign](https://sr.ht/~maunke/odesign/), and co-inventor and founder of
+[ColorFit](https://colorfit.ai).
 
 ```{random_image alt="Markus Unkel"}
 front-1.webp
