@@ -5,14 +5,8 @@ description: Privacy and transparency information for visitors.
 
 # Privacy
 
-In short:
-
-- I do not track you on client- or server-side.\
-  <small>nginx 180-days log rotation and http statistics via [GoAccess](//goaccess.io)</small>
-- This website is self-hosted on [Hetzner](//hetzner.com).\
-  <small>company and servers located in Germany</small>
-- My mail server is self-hosted on [netcup](//www.netcup.com).\
-  <small>company and servers located in Germany</small>
+The website and mail server is self-hosted on [netcup](https://www.netcup.com), company and servers
+located in Germany.
 
 The legally binding privacy notice is written down in german below.
 
