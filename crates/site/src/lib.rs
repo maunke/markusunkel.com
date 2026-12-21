@@ -3,6 +3,8 @@ pub mod components;
 #[cfg(feature = "ssr")]
 pub mod content;
 mod error;
+#[cfg(feature = "ssr")]
+mod highlight;
 pub mod markdown;
 pub mod routes;
 #[cfg(feature = "ssr")]

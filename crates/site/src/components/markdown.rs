@@ -6,7 +6,7 @@ use crate::SITE_URL;
 use crate::markdown::{
     BlockQuote, CellAlignment, CodeBlock, ContentNode, DefinitionItem, DefinitionList, Header,
     HeaderLevel, Image, ImageSource, Link, List, ListItem, MarkdownPage, Table, TableCell, Text,
-    TextStyle,
+    TextStyle, Token,
 };
 
 #[component]
@@ -53,9 +53,17 @@ pub fn MarkdownView(page: MarkdownPage, canonical: String, blog: bool) -> impl I
             let datetime = d.format("%Y-%m-%d").to_string();
             view! { <time datetime=datetime>{date}</time> }
         });
+        let subtitle = page.metadata.subtitle.map(|val| {
+            view! {
+                    <p class="subtitle">{val}</p>
+            }
+        });
         view! {
             <header>
-                <h1>{title.clone()}</h1>
+                <hgroup>
+                    <h1>{title.clone()}</h1>
+                    {subtitle}
+                </hgroup>
                 {date}
             </header>
         }
@@ -189,6 +197,7 @@ fn Node(node: ContentNode) -> AnyView {
                 TextStyle::Small => view! { <small>{children}</small> }.into_any(),
             }
         }
+        ContentNode::Code(code) => view! { <code>{code}</code> }.into_any(),
         ContentNode::SoftBreak => " ".into_any(),
         ContentNode::HardBreak => view! { <br /> }.into_any(),
         ContentNode::Image(image) => view! { <Picture image block=false /> }.into_any(),
@@ -324,12 +333,43 @@ fn Node(node: ContentNode) -> AnyView {
             }
             .into_any()
         }
-        ContentNode::CodeBlock(CodeBlock { language, code }) => view! {
-            <pre>
-                <code class=language.map(|language| format!("language-{language}"))>{code}</code>
-            </pre>
+        ContentNode::CodeBlock(CodeBlock {
+            language,
+            code,
+            tokens,
+            line_numbers,
+        }) => {
+            let numbers = line_numbers.then(|| {
+                let numbers = (1..=code.lines().count())
+                    .map(|number| number.to_string())
+                    .collect::<Vec<_>>()
+                    .join("\n");
+                view! {
+                    <span class="line-numbers" aria-hidden="true">
+                        {numbers}
+                    </span>
+                }
+            });
+            let tokens = tokens
+                .into_iter()
+                .map(|Token { class, text }| match class {
+                    Some(class) => view! { <span class=class>{text}</span> }.into_any(),
+                    None => text.into_any(),
+                })
+                .collect_view();
+            view! {
+                <pre>
+                    {numbers}
+                    <code
+                        tabindex="0"
+                        class=language.map(|language| format!("language-{language}"))
+                    >
+                        {tokens}
+                    </code>
+                </pre>
+            }
+            .into_any()
         }
-        .into_any(),
         ContentNode::Component(component) => component.view(),
         ContentNode::Metadata(_) => ().into_any(),
     }

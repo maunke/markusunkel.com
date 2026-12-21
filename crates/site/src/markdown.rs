@@ -7,9 +7,10 @@ use pulldown_cmark::{
     Alignment, CodeBlockKind, Event, HeadingLevel, LinkType, MetadataBlockKind, Options, Parser,
     Tag, TagEnd,
 };
+use std::fmt::Display;
 #[cfg(feature = "ssr")]
 use std::path::Path;
-use std::{fmt::Display, sync::Arc};
+use std::sync::Arc;
 
 #[cfg(feature = "ssr")]
 pub fn content_dir() -> std::path::PathBuf {
@@ -20,6 +21,7 @@ pub fn content_dir() -> std::path::PathBuf {
 pub enum ContentNode {
     Header(Header),
     Text(Text),
+    Code(String),
     Link(Link),
     SoftBreak,
     HardBreak,
@@ -129,6 +131,7 @@ impl ContentNode {
                 parser,
                 tracer,
             )?),
+            Event::Code(code) => Self::Code(code.into_string()),
             Event::SoftBreak => Self::SoftBreak,
             Event::HardBreak => Self::HardBreak,
             Event::InlineHtml(html) if html_tag(&html).as_deref() == Some("small") => Self::Text(
@@ -172,10 +175,15 @@ impl ContentNode {
                 Self::Component(parse(params, &body, tracer)?)
             }
             None => {
-                let language = info.split_whitespace().next().map(str::to_string);
+                let mut words = info.split_whitespace();
+                let language = words.next().map(str::to_string);
+                let line_numbers = words.any(|word| word == "numbers");
+                let tokens = crate::highlight::highlight(language.as_deref(), &body)?;
                 Self::CodeBlock(CodeBlock {
                     language,
                     code: body,
+                    tokens,
+                    line_numbers,
                 })
             }
         };
@@ -187,6 +195,14 @@ impl ContentNode {
 pub struct CodeBlock {
     pub language: Option<String>,
     pub code: String,
+    pub tokens: Vec<Token>,
+    pub line_numbers: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct Token {
+    pub class: Option<&'static str>,
+    pub text: String,
 }
 
 pub trait CustomComponent: std::fmt::Debug + Send + Sync + 'static {
@@ -280,6 +296,7 @@ impl Params {
 #[derive(Debug, Clone)]
 pub struct Metadata {
     pub title: String,
+    pub subtitle: Option<String>,
     pub description: String,
     pub date: Option<NaiveDate>,
 }
@@ -323,6 +340,7 @@ impl Metadata {
             .get("description")
             .expect("metadata: description not provided")
             .to_string();
+        let subtitle = metadata.get("subtitle").map(|t| t.to_string());
         let date: Option<NaiveDate> = metadata.get("date").map(|t| {
             t.parse()
                 .expect("metadata: date is not correctly formatted")
@@ -330,6 +348,7 @@ impl Metadata {
 
         Ok(Metadata {
             title,
+            subtitle,
             description,
             date,
         })
@@ -447,7 +466,8 @@ impl Image {
         _number: usize,
     ) -> Result<(Option<String>, ImageSet, u32, u32, Option<Vec<[u8; 4]>>)> {
         use crate::LEPTOS_WATCH;
-        use base64::{Engine as _, engine::general_purpose::STANDARD};
+        use base64::Engine as _;
+        use base64::engine::general_purpose::STANDARD;
         use fast_image_resize::PixelType;
         use fast_image_resize::images::Image;
 
@@ -681,7 +701,7 @@ fn plain_text(nodes: &[ContentNode]) -> String {
     fn push(nodes: &[ContentNode], out: &mut String) {
         for node in nodes {
             match node {
-                ContentNode::Text(Text::Raw(raw)) => out.push_str(raw),
+                ContentNode::Text(Text::Raw(raw)) | ContentNode::Code(raw) => out.push_str(raw),
                 ContentNode::Text(Text::Styled { children, .. })
                 | ContentNode::Header(Header { children, .. })
                 | ContentNode::Paragraph(Paragraph { children })

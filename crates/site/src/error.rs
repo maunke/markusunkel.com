@@ -16,6 +16,13 @@ pub enum Error {
     /// Param the component does not read, usually a typo
     #[error("markdown component {component}: unknown param {param}")]
     UnknownParam { component: String, param: String },
+    /// Code fence with a language syntect does not know, usually a typo
+    #[error("unknown code block language: {0}")]
+    UnknownLanguage(String),
+    #[cfg(feature = "ssr")]
+    /// Highlighting failed
+    #[error("highlight error: {0}")]
+    Highlight(#[from] syntect::Error),
     #[cfg(feature = "ssr")]
     /// Image Buffer Error
     #[error("image buffer error: {0}")]
